@@ -10,6 +10,8 @@ API docs: http://127.0.0.1:8000/docs
 """
 
 import os
+from dotenv import load_dotenv
+load_dotenv()
 from typing import List, Optional
 
 from fastapi import FastAPI, HTTPException
