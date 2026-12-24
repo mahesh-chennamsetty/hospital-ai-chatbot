@@ -61,7 +61,7 @@ cd hospital-ai-chatbot
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env   # add your LLM API key
-uvicorn app.main:app --reload
+uvicorn app:app --reload
 ```
 
 Then open `http://127.0.0.1:8000/docs` to try the API, ingest your documents via `POST /ingest`, and ask questions via `POST /chat`.
@@ -80,14 +80,11 @@ Then open `http://127.0.0.1:8000/docs` to try the API, ingest your documents via
 > **User:** I have chest pain, what medicine should I take?
 > **Bot:** I can't provide medical advice or diagnosis. Chest pain can be serious — please contact the hospital emergency department or your local emergency number immediately.
 
-## 🗂️ Planned structure
+## 🗂️ Project structure
 
 ```text
 hospital-ai-chatbot/
-  app/            FastAPI app, routes and schemas
-  rag/            loaders, splitter, embeddings, FAISS index, chain
-  data/           sample business documents (FAQs, schedules, prices)
-  tests/          API and retrieval tests
+  app.py           FastAPI app, routes and schemas
   requirements.txt
   .env.example
 ```
